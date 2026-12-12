@@ -1,0 +1,101 @@
+﻿row,id,Nhãn,Nhóm,Method,Media,HTTP,Query,Body,Số mẫu train cùng kiểu,Lớp khác gần nhất
+7989,361280,Normal,Phổ biến,GET,missing,HTTP/1.1,0,0,56861,SQL Injection
+366,299466,Normal,Phổ biến,GET,missing,HTTP/1.1,0,0,56861,SQL Injection
+9751,374422,Normal,Phổ biến,GET,missing,HTTP/1.1,0,0,56861,SQL Injection
+15666,428535,Normal,Phổ biến,GET,missing,HTTP/1.1,0,0,56861,SQL Injection
+16917,435919,Normal,Phổ biến,GET,missing,HTTP/1.1,0,0,56861,SQL Injection
+25522,491693,Normal,Ít gặp,PUT,json,HTTP/1.1,0,1,0,OS Command Injection
+24039,483129,Normal,Ít gặp,PATCH,json,HTTP/1.1,0,1,0,OS Command Injection
+25880,493472,Normal,Ít gặp,TRACE,form,HTTP/1.0,1,0,1,SQL Injection
+905,302755,Normal,Ít gặp,GET,text,HTTP/1.1,0,0,2,OS Command Injection
+22536,471869,Normal,Ít gặp,GET,text,HTTP/1.1,0,0,2,SQL Injection
+4551,326284,Normal,Sát ranh giới,GET,missing,HTTP/1.1,0,0,56861,SQL Injection
+12205,407502,Normal,Sát ranh giới,GET,missing,HTTP/1.1,0,0,56861,SQL Injection
+1111,304151,Normal,Sát ranh giới,GET,missing,HTTP/1.1,0,0,56861,SQL Injection
+4552,326285,Normal,Sát ranh giới,GET,missing,HTTP/1.1,0,0,56861,SQL Injection
+11951,406033,Normal,Sát ranh giới,GET,missing,HTTP/1.1,0,0,56861,SQL Injection
+318,299192,Normal,Gần lớp khác,GET,missing,HTTP/1.1,1,0,16542,XSS
+24156,483814,Normal,Gần lớp khác,POST,text,HTTP/1.1,0,1,840,OS Command Injection
+25420,491069,Normal,Gần lớp khác,POST,text,HTTP/1.1,0,1,840,OS Command Injection
+24128,483665,Normal,Gần lớp khác,POST,text,HTTP/1.1,0,1,840,OS Command Injection
+24150,483783,Normal,Gần lớp khác,POST,text,HTTP/1.1,0,1,840,OS Command Injection
+56537,675547,OS Command Injection,Phổ biến,GET,missing,HTTP/1.1,0,0,10591,Normal
+56840,676967,OS Command Injection,Phổ biến,GET,missing,HTTP/1.1,0,0,10591,Normal
+56707,676335,OS Command Injection,Phổ biến,GET,missing,HTTP/1.1,0,0,10591,Normal
+57051,678137,OS Command Injection,Phổ biến,GET,missing,HTTP/1.1,0,0,10591,Normal
+56742,676497,OS Command Injection,Phổ biến,GET,missing,HTTP/1.1,0,0,10591,Normal
+55112,664712,OS Command Injection,Ít gặp,DELETE,missing,HTTP/1.1,0,0,6,SQL Injection
+55113,664716,OS Command Injection,Ít gặp,DELETE,missing,HTTP/1.1,0,0,6,Normal
+55115,664726,OS Command Injection,Ít gặp,DELETE,missing,HTTP/1.1,0,0,6,Normal
+55117,664728,OS Command Injection,Ít gặp,DELETE,missing,HTTP/1.1,0,0,6,SQL Injection
+55116,664727,OS Command Injection,Ít gặp,DELETE,missing,HTTP/1.1,0,0,6,Normal
+59642,695364,OS Command Injection,Sát ranh giới,POST,form,HTTP/1.1,1,1,194,Normal
+59686,695606,OS Command Injection,Sát ranh giới,POST,form,HTTP/1.1,1,1,194,Normal
+70595,-41112,OS Command Injection,Sát ranh giới,POST,form,HTTP/1.1,0,1,692,Normal
+65776,-20229,OS Command Injection,Sát ranh giới,POST,form,HTTP/1.1,0,1,692,Normal
+60021,697721,OS Command Injection,Sát ranh giới,POST,json,HTTP/1.1,0,1,1943,Normal
+58538,688899,OS Command Injection,Gần lớp khác,GET,missing,HTTP/1.1,0,0,10591,Normal
+58508,688779,OS Command Injection,Gần lớp khác,GET,missing,HTTP/1.1,0,0,10591,Normal
+58504,688758,OS Command Injection,Gần lớp khác,GET,missing,HTTP/1.1,0,0,10591,Normal
+58505,688759,OS Command Injection,Gần lớp khác,GET,missing,HTTP/1.1,0,0,10591,Normal
+58507,688776,OS Command Injection,Gần lớp khác,GET,missing,HTTP/1.1,0,0,10591,Normal
+26342,496571,Path Traversal,Phổ biến,GET,missing,HTTP/1.1,0,0,5311,Normal
+27713,507459,Path Traversal,Phổ biến,GET,missing,HTTP/1.1,0,0,5311,Normal
+26454,497545,Path Traversal,Phổ biến,GET,missing,HTTP/1.1,0,0,5311,Normal
+27146,503078,Path Traversal,Phổ biến,GET,missing,HTTP/1.1,0,0,5311,Normal
+27366,505167,Path Traversal,Phổ biến,GET,missing,HTTP/1.1,0,0,5311,Normal
+28022,509700,Path Traversal,Ít gặp,GET,missing,HTTP/1.1,0,1,3,OS Command Injection
+28024,509713,Path Traversal,Ít gặp,GET,missing,HTTP/1.1,0,1,3,OS Command Injection
+28023,509701,Path Traversal,Ít gặp,GET,missing,HTTP/1.1,0,1,3,OS Command Injection
+28021,509699,Path Traversal,Ít gặp,GET,missing,HTTP/1.1,0,1,3,OS Command Injection
+27990,509401,Path Traversal,Ít gặp,GET,json,HTTP/1.1,0,0,4,OS Command Injection
+69287,-34335,Path Traversal,Sát ranh giới,GET,missing,HTTP/1.1,1,0,3617,Normal
+67436,-25028,Path Traversal,Sát ranh giới,GET,missing,HTTP/1.1,1,0,3617,Normal
+69070,-33161,Path Traversal,Sát ranh giới,POST,form,HTTP/1.1,0,1,2623,Normal
+68554,-30612,Path Traversal,Sát ranh giới,GET,missing,HTTP/1.1,1,0,3617,Normal
+70035,-38191,Path Traversal,Sát ranh giới,GET,missing,HTTP/1.1,1,0,3617,Normal
+28085,510406,Path Traversal,Gần lớp khác,POST,text,HTTP/1.1,0,1,83,OS Command Injection
+28217,511218,Path Traversal,Gần lớp khác,POST,text,HTTP/1.1,0,1,83,OS Command Injection
+28204,511039,Path Traversal,Gần lớp khác,POST,form,HTTP/1.1,0,1,2623,OS Command Injection
+28206,511052,Path Traversal,Gần lớp khác,POST,form,HTTP/1.1,0,1,2623,OS Command Injection
+28205,511044,Path Traversal,Gần lớp khác,POST,form,HTTP/1.1,0,1,2623,OS Command Injection
+38279,573898,SQL Injection,Phổ biến,GET,missing,HTTP/1.1,0,0,71650,Normal
+43436,599749,SQL Injection,Phổ biến,GET,missing,HTTP/1.1,0,0,71650,Normal
+32285,543077,SQL Injection,Phổ biến,GET,missing,HTTP/1.1,0,0,71650,Normal
+48085,623207,SQL Injection,Phổ biến,GET,missing,HTTP/1.1,0,0,71650,Normal
+28517,517240,SQL Injection,Phổ biến,GET,missing,HTTP/1.1,0,0,71650,Normal
+54677,660441,SQL Injection,Ít gặp,POST,other,HTTP/1.1,0,0,62,Normal
+54691,660559,SQL Injection,Ít gặp,POST,other,HTTP/1.1,0,0,62,Normal
+54690,660558,SQL Injection,Ít gặp,POST,other,HTTP/1.1,0,0,62,Normal
+54688,660532,SQL Injection,Ít gặp,POST,other,HTTP/1.1,0,0,62,Normal
+54684,660459,SQL Injection,Ít gặp,POST,other,HTTP/1.1,0,0,62,Normal
+65423,-19240,SQL Injection,Sát ranh giới,GET,missing,HTTP/1.1,1,0,5067,Normal
+65737,-20132,SQL Injection,Sát ranh giới,GET,missing,HTTP/1.1,1,0,5067,Normal
+62098,-7469,SQL Injection,Sát ranh giới,GET,missing,HTTP/1.1,1,0,5067,Normal
+53498,654042,SQL Injection,Sát ranh giới,POST,form,HTTP/1.1,0,1,1900,Normal
+53528,654196,SQL Injection,Sát ranh giới,POST,form,HTTP/1.1,0,1,1900,Normal
+53732,655192,SQL Injection,Gần lớp khác,POST,form,HTTP/1.1,1,0,75,XSS
+52437,645716,SQL Injection,Gần lớp khác,GET,missing,HTTP/1.1,0,1,99,OS Command Injection
+54602,659999,SQL Injection,Gần lớp khác,POST,text,HTTP/1.1,0,1,883,OS Command Injection
+54526,659434,SQL Injection,Gần lớp khác,POST,text,HTTP/1.1,0,1,883,OS Command Injection
+54522,659422,SQL Injection,Gần lớp khác,POST,text,HTTP/1.1,0,1,883,OS Command Injection
+60967,-1635,XSS,Phổ biến,GET,missing,HTTP/1.1,0,0,2293,Normal
+61158,-2566,XSS,Phổ biến,GET,missing,HTTP/1.1,0,0,2293,Normal
+54881,661880,XSS,Phổ biến,GET,missing,HTTP/1.1,0,0,2293,Normal
+62467,-9225,XSS,Phổ biến,GET,missing,HTTP/1.1,0,0,2293,SQL Injection
+54897,661978,XSS,Phổ biến,GET,missing,HTTP/1.1,0,0,2293,Normal
+55104,664653,XSS,Ít gặp,POST,other,HTTP/1.1,0,0,1,Normal
+54978,663901,XSS,Ít gặp,POST,other,HTTP/1.1,0,1,1,Normal
+54976,663895,XSS,Ít gặp,OPTIONS,missing,HTTP/1.1,0,0,3,Normal
+54975,663891,XSS,Ít gặp,OPTIONS,missing,HTTP/1.1,0,0,3,Normal
+54977,663896,XSS,Ít gặp,OPTIONS,missing,HTTP/1.1,0,0,3,Normal
+70172,-38896,XSS,Sát ranh giới,GET,missing,HTTP/1.1,1,0,2085,Normal
+66294,-21704,XSS,Sát ranh giới,POST,form,HTTP/1.1,0,1,1990,Normal
+61872,-6350,XSS,Sát ranh giới,POST,form,HTTP/1.1,0,1,1990,OS Command Injection
+67712,-26327,XSS,Sát ranh giới,GET,missing,HTTP/1.1,1,0,2085,Normal
+66937,-23536,XSS,Sát ranh giới,GET,missing,HTTP/1.1,1,0,2085,OS Command Injection
+55101,664629,XSS,Gần lớp khác,POST,text,HTTP/1.1,0,1,206,OS Command Injection
+54980,663914,XSS,Gần lớp khác,POST,text,HTTP/1.1,0,1,206,OS Command Injection
+54942,662433,XSS,Gần lớp khác,GET,missing,HTTP/1.1,0,1,8,OS Command Injection
+55092,664562,XSS,Gần lớp khác,POST,text,HTTP/1.1,0,1,206,OS Command Injection
+55098,664584,XSS,Gần lớp khác,POST,text,HTTP/1.1,0,1,206,OS Command Injection

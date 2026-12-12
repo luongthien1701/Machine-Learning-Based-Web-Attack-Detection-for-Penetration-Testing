@@ -1,0 +1,75 @@
+{
+  "status": "passed",
+  "mode": "full",
+  "classes": [
+    "Normal",
+    "OS Command Injection",
+    "Path Traversal",
+    "SQL Injection",
+    "XSS"
+  ],
+  "partitions": {
+    "train": {
+      "rows": 203890,
+      "class_counts": {
+        "Normal": 80668,
+        "OS Command Injection": 17351,
+        "Path Traversal": 14113,
+        "SQL Injection": 82961,
+        "XSS": 8797
+      },
+      "excluded_other_attacks": 2146,
+      "unseen_categories": {
+        "method": 0,
+        "media_group": 0,
+        "protocol": 0
+      }
+    },
+    "validation": {
+      "rows": 70890,
+      "class_counts": {
+        "Normal": 28764,
+        "OS Command Injection": 5805,
+        "Path Traversal": 4718,
+        "SQL Injection": 28782,
+        "XSS": 2821
+      },
+      "excluded_other_attacks": 716,
+      "unseen_categories": {
+        "method": 1,
+        "media_group": 0,
+        "protocol": 0
+      }
+    },
+    "test": {
+      "rows": 70932,
+      "class_counts": {
+        "Normal": 28715,
+        "OS Command Injection": 5780,
+        "Path Traversal": 4741,
+        "SQL Injection": 28850,
+        "XSS": 2846
+      },
+      "excluded_other_attacks": 716,
+      "unseen_categories": {
+        "method": 0,
+        "media_group": 0,
+        "protocol": 0
+      }
+    }
+  },
+  "numeric_dimensions": 266,
+  "categorical_dimensions": 15,
+  "text_dimensions": 12000,
+  "hybrid_dimensions": 12281,
+  "checks": [
+    "Other excluded and labels contiguous",
+    "one-hot targets match labels",
+    "categorical columns match train-fitted encoder",
+    "no split ID overlap",
+    "fit IDs are unique train members",
+    "metadata and matrix hashes match",
+    "retained IDs/numeric values match source",
+    "raw inference matches saved features"
+  ]
+}

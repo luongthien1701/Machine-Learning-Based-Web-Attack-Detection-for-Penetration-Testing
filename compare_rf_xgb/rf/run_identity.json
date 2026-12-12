@@ -1,0 +1,49 @@
+{
+  "data_files_sha256": {
+    "X_test.npy": "6f5cb684c8b72800e381640b3347a34b8d7db802e6b4a88d3bb36321e391201e",
+    "X_train.npy": "0b2cc7f95f4c5f7edb9facd657f469d983366ae5c2c068c9be92bab27abf5aeb",
+    "X_validation.npy": "5aa750f3d00164ced8e33bae013ac69c0a18fb45ce0cbb7812710f6cbea2e0a3",
+    "cache_info.json": "bc9522b3c05c0be11eb8ff3d7f32802b495fcfca03995167a9b192aaca60a0da",
+    "categorical_fit_ids.npy": "a8f94f0f22fa47ce10086d036bd702dcd26cc6d4b27264cebea7998ce596c1aa",
+    "categorical_info.json": "ce21de6293ed68bf1591929b5a20b8cdf9493dd0554d43733cb05e595b66768a",
+    "categorical_preprocessor.joblib": "a3a3361c07a4a07c5802d395714cb8a7e66343222a42003cd0eba6d5410c4495",
+    "categorical_test.npz": "36640c663eb44ca21f6eec40786e7a16b736fe817ea994adc8066b593b2eaeb2",
+    "categorical_train.npz": "f89abe852f0d16272a0c93fa292a369af7253f6aa9eb107bd6320fe18f8f2c77",
+    "categorical_validation.npz": "1f3886a9a2360aa0146e41ebeb85cfc2782b17e31787b6f2cbfdc4a2dddd21c8",
+    "categorical_values_test.npy": "40ccfb7a9edbee14ddf5e5d31eb4c31a04f1036c8e86985e6d2d286dab31996f",
+    "categorical_values_train.npy": "26a5b9fcc7007165dbc5230c3dd6c276a93a350855dabfb8d9c6b12603b26d86",
+    "categorical_values_validation.npy": "563991b3c29a8446eca3bb044c5b7a43f33e15fc3d8b75bf11495613eab19439",
+    "ids_test.npy": "6d664ff84bd3816e2d10169164d15247fa8e02758092058ef193a9d4c4d1aaa6",
+    "ids_train.npy": "a8f94f0f22fa47ce10086d036bd702dcd26cc6d4b27264cebea7998ce596c1aa",
+    "ids_validation.npy": "8c7ab41c3852bc1a98fb3945cf010b47b7e3cc8873596bc481154e32114ccb68",
+    "text_info.json": "ffae061ef56828cc088f9882b35963afc6c58ab02125de940f8799002e5175dd",
+    "text_preprocessor.joblib": "faff8256c16b909206475be9fac7c8440c58b3343ec4907dfca4705dfd774b06",
+    "text_test.npz": "7475d27dd9786b164b6534cf03bd453c5d3efad4c0d9864de8f004f7b0ea3348",
+    "text_train.npz": "3ee08fdd1df5e3d0ad28e3f32af5f080dcf687b30c6389ea613a8794fc1c81b9",
+    "text_validation.npz": "70c431c11989acf9a477722f31e6be1bdaa4e5893df7a3ba9657522189b4c390",
+    "vocabulary_fit_ids.npy": "c57e5ce95568b202f3c96fcaa9e926878999bb39cca07052eb8305f47784c16c",
+    "y_test.npy": "8931a95440a8f58b011edea43b71b9e209ee972c3e913033d581ef44df963f21",
+    "y_test_onehot.npy": "5bbf0559cdd3cdf5c99d36cd2d54e2be5a658c120bfc2aa0a79089302390a487",
+    "y_train.npy": "ddbe8d1a6dbdc8e1ecd71c3e7150a6f1fca8c27e9b8c4877f89d682a10629e94",
+    "y_train_onehot.npy": "4f0f405ea51ba48273c317d3c0ee1484553b0265c20ca3465419e3d85cdbe319",
+    "y_validation.npy": "f5279c5b8001512723682769d17dba8ef6bf63d9b56d99d67a4f26bb32496a76",
+    "y_validation_onehot.npy": "15efae0e0f6b7a98a210d27375726e575a923dc967c9d2c52a87601d95fd922b"
+  },
+  "helper_sha256": {
+    "features.py": "ad97766ddcaee93138be34e67d6fa019953fb529690bc5b2d0625ede1b61e5a2",
+    "http_tabular_features.py": "82c5a32ba44172119754c8e06331fb1eb3cf070947d54457d5c1a11bd353361a",
+    "http_preprocessing.py": "1a5fc5cf2226bb8d8abdec5a75a06e4767f3a54c3a3b899e05526d49dc3de2a4",
+    "normalize_http_payloads.py": "14a664ea98bef1e7144eabd56c1f2a54cf8febfbe2a56c917eb0204eb714d619"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.6.1",
+    "joblib": "1.6.0",
+    "xgboost": "3.4.1",
+    "matplotlib": "3.10.0"
+  },
+  "text_policy_sha256": "0bd3095cabb5fe52a965fb4b08ad4ed7902304cbad18dd7813741784fef1967f",
+  "trainer_sha256": "43714b1fdf9c5fa43bba8252d0f374a66e25e60e7ce80062099a2db113857219",
+  "training_device": "cpu"
+}

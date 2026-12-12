@@ -1,0 +1,6 @@
+scikit-learn==1.6.1
+xgboost==3.4.1
+numpy<3
+scipy
+joblib
+matplotlib

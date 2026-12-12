@@ -1,0 +1,95 @@
+{
+  "version": "http_categorical_onehot_v1",
+  "fields": [
+    "method",
+    "media_group",
+    "protocol"
+  ],
+  "features": [
+    "method_DELETE",
+    "method_GET",
+    "method_HEAD",
+    "method_OPTIONS",
+    "method_POST",
+    "method_PUT",
+    "method_TRACE",
+    "media_group_form",
+    "media_group_json",
+    "media_group_missing",
+    "media_group_multipart",
+    "media_group_other",
+    "media_group_text",
+    "protocol_HTTP/1.0",
+    "protocol_HTTP/1.1"
+  ],
+  "categories": [
+    [
+      "DELETE",
+      "GET",
+      "HEAD",
+      "OPTIONS",
+      "POST",
+      "PUT",
+      "TRACE"
+    ],
+    [
+      "form",
+      "json",
+      "missing",
+      "multipart",
+      "other",
+      "text"
+    ],
+    [
+      "HTTP/1.0",
+      "HTTP/1.1"
+    ]
+  ],
+  "handle_unknown": "ignore",
+  "replaced_numeric_features": [
+    "method_get",
+    "method_post",
+    "method_put",
+    "method_patch",
+    "method_delete",
+    "method_head",
+    "method_options",
+    "method_trace",
+    "method_connect",
+    "method_other",
+    "is_form_body",
+    "is_json_body",
+    "is_multipart_body",
+    "is_xml_body"
+  ],
+  "fit_partition": "train",
+  "fit_rows": 203890,
+  "fit_ids_sha256": "a8f94f0f22fa47ce10086d036bd702dcd26cc6d4b27264cebea7998ce596c1aa",
+  "helper_sha256": "ea5931757b13345c743ea9b0fb27c44496488322f2f73eacfbd9ee9cd945bcf6",
+  "preprocessor_sha256": "a3a3361c07a4a07c5802d395714cb8a7e66343222a42003cd0eba6d5410c4495",
+  "environment": {
+    "sklearn": "1.6.1"
+  },
+  "matrix_sha256": {
+    "train": "f89abe852f0d16272a0c93fa292a369af7253f6aa9eb107bd6320fe18f8f2c77",
+    "validation": "1f3886a9a2360aa0146e41ebeb85cfc2782b17e31787b6f2cbfdc4a2dddd21c8",
+    "test": "36640c663eb44ca21f6eec40786e7a16b736fe817ea994adc8066b593b2eaeb2"
+  },
+  "unseen_by_partition": {
+    "train": {
+      "method": 0,
+      "media_group": 0,
+      "protocol": 0
+    },
+    "validation": {
+      "method": 1,
+      "media_group": 0,
+      "protocol": 0
+    },
+    "test": {
+      "method": 0,
+      "media_group": 0,
+      "protocol": 0
+    }
+  }
+}

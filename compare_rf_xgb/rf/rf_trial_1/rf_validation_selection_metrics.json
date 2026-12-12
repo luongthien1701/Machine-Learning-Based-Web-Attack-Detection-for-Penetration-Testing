@@ -1,0 +1,102 @@
+{
+  "model": "rf",
+  "partition": "validation_selection",
+  "rows": 35445,
+  "accuracy": 0.9853575962759205,
+  "macro_f1": 0.9809267073870418,
+  "weighted_f1": 0.9853580606376866,
+  "normal_fpr": 0.0008343763037129745,
+  "attack_recall_binary": 0.9809143996581684,
+  "attack_type_macro_recall": 0.9712485055319648,
+  "attack_type_macro_f2": 0.9746133360352575,
+  "batch_predict_seconds_cpu": 10.270909402000143,
+  "class_order": [
+    "Normal",
+    "OS Command Injection",
+    "Path Traversal",
+    "SQL Injection",
+    "XSS"
+  ],
+  "confusion_matrix": [
+    [
+      14370,
+      5,
+      0,
+      6,
+      1
+    ],
+    [
+      70,
+      2820,
+      4,
+      5,
+      4
+    ],
+    [
+      55,
+      1,
+      2303,
+      0,
+      0
+    ],
+    [
+      249,
+      20,
+      0,
+      14081,
+      41
+    ],
+    [
+      28,
+      0,
+      0,
+      30,
+      1352
+    ]
+  ],
+  "classification_report": {
+    "Normal": {
+      "precision": 0.9727863525588952,
+      "recall": 0.999165623696287,
+      "f1-score": 0.9857995472319407,
+      "support": 14382.0
+    },
+    "OS Command Injection": {
+      "precision": 0.9908643710470836,
+      "recall": 0.9714088873579056,
+      "f1-score": 0.9810401809010263,
+      "support": 2903.0
+    },
+    "Path Traversal": {
+      "precision": 0.9982661465106198,
+      "recall": 0.9762611275964391,
+      "f1-score": 0.9871410201457351,
+      "support": 2359.0
+    },
+    "SQL Injection": {
+      "precision": 0.9970967285087098,
+      "recall": 0.9784587589465639,
+      "f1-score": 0.9876898256935432,
+      "support": 14391.0
+    },
+    "XSS": {
+      "precision": 0.9670958512160229,
+      "recall": 0.9588652482269504,
+      "f1-score": 0.9629629629629629,
+      "support": 1410.0
+    },
+    "accuracy": 0.9853575962759205,
+    "macro avg": {
+      "precision": 0.9852218899682663,
+      "recall": 0.9768319291648293,
+      "f1-score": 0.9809267073870418,
+      "support": 35445.0
+    },
+    "weighted avg": {
+      "precision": 0.9856066187460488,
+      "recall": 0.9853575962759205,
+      "f1-score": 0.9853580606376866,
+      "support": 35445.0
+    }
+  }
+}

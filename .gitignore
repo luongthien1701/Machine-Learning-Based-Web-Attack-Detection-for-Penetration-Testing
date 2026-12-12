@@ -1,0 +1,41 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Datasets, encoded features, saved models and archives stay on local disk/Drive.
+*.npy
+*.npz
+*.joblib
+*.pkl
+*.pickle
+*.ubj
+*.db
+*.sqlite
+*.sqlite3
+*.zip
+*.7z
+*.tar
+*.gz
+*.bin
+
+# Per-request exports and runtime logs
+*_predictions.csv
+*.log
+*.jsonl
+WAMM_Server/logs/
+
+# Local archives, rendering files and office lock files
+Archive_Other_Attacks/
+report_work/
+~$*
+.github/modernize/.runtime/
+
+# Credentials and machine-specific settings
+.env
+.env.*
+!.env.example
+.aws/

@@ -1,0 +1,35 @@
+{
+  "version": "http_masked_shared_field_ngrams_v3",
+  "max_field_chars": 4096,
+  "dimensions": 12000,
+  "vocabulary_size_before_selection": 631866,
+  "selection_policy": "chi2 on a class/source balanced subset of training rows",
+  "fit_partition": "train",
+  "fit_rows": 20000,
+  "fit_class_counts": [
+    4000,
+    4000,
+    4000,
+    4000,
+    4000
+  ],
+  "fit_source_counts": {
+    "legacy_httpparams": 4515,
+    "wamm": 9878,
+    "mgm": 4103,
+    "legacy_httpparams+seclists": 27,
+    "legacy_seclists": 1477
+  },
+  "fit_ids_sha256": "c57e5ce95568b202f3c96fcaa9e926878999bb39cca07052eb8305f47784c16c",
+  "helper_sha256": "0bd3095cabb5fe52a965fb4b08ad4ed7902304cbad18dd7813741784fef1967f",
+  "preprocessor_sha256": "faff8256c16b909206475be9fac7c8440c58b3343ec4907dfca4705dfd774b06",
+  "source_sha256": "5274514b68a7e4a69a6ebef6482fb36d533be8dda1eeace125efc0439b8627be",
+  "environment": {
+    "sklearn": "1.6.1"
+  },
+  "matrix_sha256": {
+    "train": "3ee08fdd1df5e3d0ad28e3f32af5f080dcf687b30c6389ea613a8794fc1c81b9",
+    "validation": "70c431c11989acf9a477722f31e6be1bdaa4e5893df7a3ba9657522189b4c390",
+    "test": "7475d27dd9786b164b6534cf03bd453c5d3efad4c0d9864de8f004f7b0ea3348"
+  }
+}

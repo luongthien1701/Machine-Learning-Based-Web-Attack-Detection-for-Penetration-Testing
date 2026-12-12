@@ -1,0 +1,102 @@
+{
+  "model": "xgb",
+  "partition": "validation_selection",
+  "rows": 35445,
+  "accuracy": 0.9941035406968542,
+  "macro_f1": 0.9877423283980663,
+  "weighted_f1": 0.9941486865110332,
+  "normal_fpr": 0.0012515644555694619,
+  "attack_recall_binary": 0.997911028818307,
+  "attack_type_macro_recall": 0.9928415151243746,
+  "attack_type_macro_f2": 0.9897239833651068,
+  "batch_predict_seconds_cpu": 12.45221904600021,
+  "class_order": [
+    "Normal",
+    "OS Command Injection",
+    "Path Traversal",
+    "SQL Injection",
+    "XSS"
+  ],
+  "confusion_matrix": [
+    [
+      14364,
+      7,
+      3,
+      7,
+      1
+    ],
+    [
+      4,
+      2882,
+      3,
+      6,
+      8
+    ],
+    [
+      5,
+      0,
+      2350,
+      2,
+      2
+    ],
+    [
+      33,
+      23,
+      0,
+      14240,
+      95
+    ],
+    [
+      2,
+      2,
+      6,
+      0,
+      1400
+    ]
+  ],
+  "classification_report": {
+    "Normal": {
+      "precision": 0.9969461410327596,
+      "recall": 0.9987484355444305,
+      "f1-score": 0.9978464744703022,
+      "support": 14382.0
+    },
+    "OS Command Injection": {
+      "precision": 0.9890185312285518,
+      "recall": 0.9927661040303135,
+      "f1-score": 0.9908887742822761,
+      "support": 2903.0
+    },
+    "Path Traversal": {
+      "precision": 0.9949195596951735,
+      "recall": 0.9961848240779991,
+      "f1-score": 0.9955517898750265,
+      "support": 2359.0
+    },
+    "SQL Injection": {
+      "precision": 0.9989477376359173,
+      "recall": 0.9895073309707456,
+      "f1-score": 0.9942051246247294,
+      "support": 14391.0
+    },
+    "XSS": {
+      "precision": 0.9296148738379814,
+      "recall": 0.9929078014184397,
+      "f1-score": 0.9602194787379973,
+      "support": 1410.0
+    },
+    "accuracy": 0.9941035406968542,
+    "macro avg": {
+      "precision": 0.9818893686860767,
+      "recall": 0.9940228992083856,
+      "f1-score": 0.9877423283980663,
+      "support": 35445.0
+    },
+    "weighted avg": {
+      "precision": 0.9942962139156605,
+      "recall": 0.9941035406968542,
+      "f1-score": 0.9941486865110332,
+      "support": 35445.0
+    }
+  }
+}

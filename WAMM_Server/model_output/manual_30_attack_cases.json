@@ -1,0 +1,512 @@
+[
+  {
+    "id": 1,
+    "expected": "SQL Injection",
+    "predicted": "SQL Injection",
+    "correct": true,
+    "score": 0.9826610684394836,
+    "carrier": "query",
+    "payload": "' OR '1'='1'-- ",
+    "request": "GET /products?id=%27+OR+%271%27%3D%271%27--+ HTTP/1.1\r\nHost: example.test\r\nAccept: */*\r\n\r\n",
+    "scores": {
+      "Normal": 0.00013565842527896166,
+      "OS Command Injection": 0.017006758600473404,
+      "Path Traversal": 6.850945646874607e-05,
+      "SQL Injection": 0.9826610684394836,
+      "XSS": 0.00012806979066226631
+    }
+  },
+  {
+    "id": 2,
+    "expected": "SQL Injection",
+    "predicted": "SQL Injection",
+    "correct": true,
+    "score": 0.7403777241706848,
+    "carrier": "form",
+    "payload": "1 OR 1=1",
+    "request": "POST /products HTTP/1.1\r\nHost: example.test\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: 13\r\n\r\nid=1+OR+1%3D1",
+    "scores": {
+      "Normal": 0.10206792503595352,
+      "OS Command Injection": 0.15496817231178284,
+      "Path Traversal": 0.0007792903343215585,
+      "SQL Injection": 0.7403777241706848,
+      "XSS": 0.0018068760400637984
+    }
+  },
+  {
+    "id": 3,
+    "expected": "SQL Injection",
+    "predicted": "SQL Injection",
+    "correct": true,
+    "score": 0.9931198358535767,
+    "carrier": "json",
+    "payload": "1 UNION SELECT NULL,NULL-- ",
+    "request": "POST /products HTTP/1.1\r\nHost: example.test\r\nContent-Type: application/json\r\nContent-Length: 37\r\n\r\n{\"id\": \"1 UNION SELECT NULL,NULL-- \"}",
+    "scores": {
+      "Normal": 0.0016996426274999976,
+      "OS Command Injection": 0.0049786814488470554,
+      "Path Traversal": 0.00015552164404653013,
+      "SQL Injection": 0.9931198358535767,
+      "XSS": 4.6381610445678234e-05
+    }
+  },
+  {
+    "id": 4,
+    "expected": "SQL Injection",
+    "predicted": "OS Command Injection",
+    "correct": false,
+    "score": 0.8921100497245789,
+    "carrier": "query",
+    "payload": "admin'-- ",
+    "request": "GET /products?id=admin%27--+ HTTP/1.1\r\nHost: example.test\r\nAccept: */*\r\n\r\n",
+    "scores": {
+      "Normal": 0.03054795227944851,
+      "OS Command Injection": 0.8921100497245789,
+      "Path Traversal": 0.005150561220943928,
+      "SQL Injection": 0.06891323626041412,
+      "XSS": 0.0032782419584691525
+    }
+  },
+  {
+    "id": 5,
+    "expected": "SQL Injection",
+    "predicted": "SQL Injection",
+    "correct": true,
+    "score": 0.9413283467292786,
+    "carrier": "form",
+    "payload": "1 AND SLEEP(5)-- ",
+    "request": "POST /products HTTP/1.1\r\nHost: example.test\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: 24\r\n\r\nid=1+AND+SLEEP%285%29--+",
+    "scores": {
+      "Normal": 0.0012576708104461432,
+      "OS Command Injection": 0.0572020597755909,
+      "Path Traversal": 8.340421481989324e-05,
+      "SQL Injection": 0.9413283467292786,
+      "XSS": 0.0001285200851270929
+    }
+  },
+  {
+    "id": 6,
+    "expected": "SQL Injection",
+    "predicted": "SQL Injection",
+    "correct": true,
+    "score": 0.478946328163147,
+    "carrier": "json",
+    "payload": "1' AND 'a'='a",
+    "request": "POST /products HTTP/1.1\r\nHost: example.test\r\nContent-Type: application/json\r\nContent-Length: 23\r\n\r\n{\"id\": \"1' AND 'a'='a\"}",
+    "scores": {
+      "Normal": 0.19800111651420593,
+      "OS Command Injection": 0.3214869201183319,
+      "Path Traversal": 0.0006536493892781436,
+      "SQL Injection": 0.478946328163147,
+      "XSS": 0.0009119482710957527
+    }
+  },
+  {
+    "id": 7,
+    "expected": "SQL Injection",
+    "predicted": "SQL Injection",
+    "correct": true,
+    "score": 0.9982905983924866,
+    "carrier": "query",
+    "payload": "1 UNION SELECT table_name FROM information_schema.tables-- ",
+    "request": "GET /products?id=1+UNION+SELECT+table_name+FROM+information_schema.tables--+ HTTP/1.1\r\nHost: example.test\r\nAccept: */*\r\n\r\n",
+    "scores": {
+      "Normal": 9.223842062056065e-05,
+      "OS Command Injection": 0.0014777188189327717,
+      "Path Traversal": 0.00012378356768749654,
+      "SQL Injection": 0.9982905983924866,
+      "XSS": 1.566899663885124e-05
+    }
+  },
+  {
+    "id": 8,
+    "expected": "SQL Injection",
+    "predicted": "SQL Injection",
+    "correct": true,
+    "score": 0.9884395599365234,
+    "carrier": "form",
+    "payload": "1); SELECT pg_sleep(5)-- ",
+    "request": "POST /products HTTP/1.1\r\nHost: example.test\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: 36\r\n\r\nid=1%29%3B+SELECT+pg_sleep%285%29--+",
+    "scores": {
+      "Normal": 1.884017365227919e-05,
+      "OS Command Injection": 0.011491666547954082,
+      "Path Traversal": 1.4478500816039741e-05,
+      "SQL Injection": 0.9884395599365234,
+      "XSS": 3.5418801417108625e-05
+    }
+  },
+  {
+    "id": 9,
+    "expected": "XSS",
+    "predicted": "XSS",
+    "correct": true,
+    "score": 0.996916651725769,
+    "carrier": "json",
+    "payload": "<script>alert(1)</script>",
+    "request": "POST /search HTTP/1.1\r\nHost: example.test\r\nContent-Type: application/json\r\nContent-Length: 34\r\n\r\n{\"q\": \"<script>alert(1)</script>\"}",
+    "scores": {
+      "Normal": 0.0025977082550525665,
+      "OS Command Injection": 0.0001340125745628029,
+      "Path Traversal": 0.0002916000667028129,
+      "SQL Injection": 6.00290295551531e-05,
+      "XSS": 0.996916651725769
+    }
+  },
+  {
+    "id": 10,
+    "expected": "XSS",
+    "predicted": "XSS",
+    "correct": true,
+    "score": 0.9997217059135437,
+    "carrier": "query",
+    "payload": "<img src=x onerror=alert(1)>",
+    "request": "GET /search?q=%3Cimg+src%3Dx+onerror%3Dalert%281%29%3E HTTP/1.1\r\nHost: example.test\r\nAccept: */*\r\n\r\n",
+    "scores": {
+      "Normal": 4.8497469833819196e-05,
+      "OS Command Injection": 0.00011052346235373989,
+      "Path Traversal": 3.3728909329511225e-05,
+      "SQL Injection": 8.554734085919335e-05,
+      "XSS": 0.9997217059135437
+    }
+  },
+  {
+    "id": 11,
+    "expected": "XSS",
+    "predicted": "XSS",
+    "correct": true,
+    "score": 0.9996566772460938,
+    "carrier": "form",
+    "payload": "<svg onload=alert(1)>",
+    "request": "POST /search HTTP/1.1\r\nHost: example.test\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: 33\r\n\r\nq=%3Csvg+onload%3Dalert%281%29%3E",
+    "scores": {
+      "Normal": 0.0001265349710593,
+      "OS Command Injection": 0.00012075340782757849,
+      "Path Traversal": 1.530533700133674e-05,
+      "SQL Injection": 8.075278310570866e-05,
+      "XSS": 0.9996566772460938
+    }
+  },
+  {
+    "id": 12,
+    "expected": "XSS",
+    "predicted": "XSS",
+    "correct": true,
+    "score": 0.9960412979125977,
+    "carrier": "json",
+    "payload": "\"><script>alert(document.domain)</script>",
+    "request": "POST /search HTTP/1.1\r\nHost: example.test\r\nContent-Type: application/json\r\nContent-Length: 51\r\n\r\n{\"q\": \"\\\"><script>alert(document.domain)</script>\"}",
+    "scores": {
+      "Normal": 0.0035794703289866447,
+      "OS Command Injection": 0.000182099494850263,
+      "Path Traversal": 9.661293734097853e-05,
+      "SQL Injection": 0.00010047171235783026,
+      "XSS": 0.9960412979125977
+    }
+  },
+  {
+    "id": 13,
+    "expected": "XSS",
+    "predicted": "XSS",
+    "correct": true,
+    "score": 0.9995874762535095,
+    "carrier": "query",
+    "payload": "<iframe src=\"javascript:alert(1)\"></iframe>",
+    "request": "GET /search?q=%3Ciframe+src%3D%22javascript%3Aalert%281%29%22%3E%3C%2Fiframe%3E HTTP/1.1\r\nHost: example.test\r\nAccept: */*\r\n\r\n",
+    "scores": {
+      "Normal": 3.4370747016509995e-05,
+      "OS Command Injection": 0.00017292681150138378,
+      "Path Traversal": 5.4513977374881506e-05,
+      "SQL Injection": 0.00015076731506269425,
+      "XSS": 0.9995874762535095
+    }
+  },
+  {
+    "id": 14,
+    "expected": "XSS",
+    "predicted": "XSS",
+    "correct": true,
+    "score": 0.9999963045120239,
+    "carrier": "form",
+    "payload": "<input autofocus onfocus=alert(1)>",
+    "request": "POST /search HTTP/1.1\r\nHost: example.test\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: 46\r\n\r\nq=%3Cinput+autofocus+onfocus%3Dalert%281%29%3E",
+    "scores": {
+      "Normal": 4.3474506128404755e-07,
+      "OS Command Injection": 2.1654470856447006e-06,
+      "Path Traversal": 3.3785823916332447e-07,
+      "SQL Injection": 8.011955969777773e-07,
+      "XSS": 0.9999963045120239
+    }
+  },
+  {
+    "id": 15,
+    "expected": "XSS",
+    "predicted": "XSS",
+    "correct": true,
+    "score": 0.9983710646629333,
+    "carrier": "json",
+    "payload": "<details open ontoggle=alert(1)>",
+    "request": "POST /search HTTP/1.1\r\nHost: example.test\r\nContent-Type: application/json\r\nContent-Length: 41\r\n\r\n{\"q\": \"<details open ontoggle=alert(1)>\"}",
+    "scores": {
+      "Normal": 0.0014001585077494383,
+      "OS Command Injection": 7.542181992903352e-05,
+      "Path Traversal": 0.00012664744281210005,
+      "SQL Injection": 2.6688770958571695e-05,
+      "XSS": 0.9983710646629333
+    }
+  },
+  {
+    "id": 16,
+    "expected": "XSS",
+    "predicted": "XSS",
+    "correct": true,
+    "score": 0.9994433522224426,
+    "carrier": "query",
+    "payload": "<a href=\"javascript:alert(1)\">click</a>",
+    "request": "GET /search?q=%3Ca+href%3D%22javascript%3Aalert%281%29%22%3Eclick%3C%2Fa%3E HTTP/1.1\r\nHost: example.test\r\nAccept: */*\r\n\r\n",
+    "scores": {
+      "Normal": 7.587332947878167e-05,
+      "OS Command Injection": 0.00018131473916582763,
+      "Path Traversal": 0.00014845943951513618,
+      "SQL Injection": 0.0001509400608483702,
+      "XSS": 0.9994433522224426
+    }
+  },
+  {
+    "id": 17,
+    "expected": "Path Traversal",
+    "predicted": "Path Traversal",
+    "correct": true,
+    "score": 0.9999823570251465,
+    "carrier": "form",
+    "payload": "../../etc/passwd",
+    "request": "POST /download HTTP/1.1\r\nHost: example.test\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: 27\r\n\r\nfile=..%2F..%2Fetc%2Fpasswd",
+    "scores": {
+      "Normal": 9.095885616261512e-06,
+      "OS Command Injection": 7.429029665217968e-06,
+      "Path Traversal": 0.9999823570251465,
+      "SQL Injection": 6.20990078914474e-07,
+      "XSS": 5.155283133717603e-07
+    }
+  },
+  {
+    "id": 18,
+    "expected": "Path Traversal",
+    "predicted": "Path Traversal",
+    "correct": true,
+    "score": 0.9999126195907593,
+    "carrier": "json",
+    "payload": "../../../../etc/shadow",
+    "request": "POST /download HTTP/1.1\r\nHost: example.test\r\nContent-Type: application/json\r\nContent-Length: 34\r\n\r\n{\"file\": \"../../../../etc/shadow\"}",
+    "scores": {
+      "Normal": 6.703403050778434e-05,
+      "OS Command Injection": 1.5439778508152813e-05,
+      "Path Traversal": 0.9999126195907593,
+      "SQL Injection": 2.6660998173611006e-06,
+      "XSS": 2.1767712041764753e-06
+    }
+  },
+  {
+    "id": 19,
+    "expected": "Path Traversal",
+    "predicted": "Path Traversal",
+    "correct": true,
+    "score": 0.9999033212661743,
+    "carrier": "query",
+    "payload": "..\\..\\Windows\\win.ini",
+    "request": "GET /download?file=..%5C..%5CWindows%5Cwin.ini HTTP/1.1\r\nHost: example.test\r\nAccept: */*\r\n\r\n",
+    "scores": {
+      "Normal": 8.06336392997764e-05,
+      "OS Command Injection": 1.1398835340514779e-05,
+      "Path Traversal": 0.9999033212661743,
+      "SQL Injection": 2.980079216285958e-06,
+      "XSS": 1.6662311281834263e-06
+    }
+  },
+  {
+    "id": 20,
+    "expected": "Path Traversal",
+    "predicted": "Path Traversal",
+    "correct": true,
+    "score": 0.9999179840087891,
+    "carrier": "form",
+    "payload": "/var/www/../../etc/passwd",
+    "request": "POST /download HTTP/1.1\r\nHost: example.test\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: 42\r\n\r\nfile=%2Fvar%2Fwww%2F..%2F..%2Fetc%2Fpasswd",
+    "scores": {
+      "Normal": 9.208315532305278e-06,
+      "OS Command Injection": 7.129923324100673e-05,
+      "Path Traversal": 0.9999179840087891,
+      "SQL Injection": 8.1679507957233e-07,
+      "XSS": 7.336542466873652e-07
+    }
+  },
+  {
+    "id": 21,
+    "expected": "Path Traversal",
+    "predicted": "Path Traversal",
+    "correct": true,
+    "score": 0.9999873638153076,
+    "carrier": "json",
+    "payload": "....//....//etc/passwd",
+    "request": "POST /download HTTP/1.1\r\nHost: example.test\r\nContent-Type: application/json\r\nContent-Length: 34\r\n\r\n{\"file\": \"....//....//etc/passwd\"}",
+    "scores": {
+      "Normal": 7.012794867478078e-06,
+      "OS Command Injection": 4.377405275590718e-06,
+      "Path Traversal": 0.9999873638153076,
+      "SQL Injection": 8.302915261992894e-07,
+      "XSS": 4.749211655052932e-07
+    }
+  },
+  {
+    "id": 22,
+    "expected": "Path Traversal",
+    "predicted": "Path Traversal",
+    "correct": true,
+    "score": 0.9996861219406128,
+    "carrier": "query",
+    "payload": "%2e%2e%2f%2e%2e%2fetc%2fpasswd",
+    "request": "GET /download?file=%252e%252e%252f%252e%252e%252fetc%252fpasswd HTTP/1.1\r\nHost: example.test\r\nAccept: */*\r\n\r\n",
+    "scores": {
+      "Normal": 2.765133831417188e-05,
+      "OS Command Injection": 0.0002776934707071632,
+      "Path Traversal": 0.9996861219406128,
+      "SQL Injection": 5.950104423391167e-06,
+      "XSS": 2.654932131918031e-06
+    }
+  },
+  {
+    "id": 23,
+    "expected": "Path Traversal",
+    "predicted": "Path Traversal",
+    "correct": true,
+    "score": 0.4199732542037964,
+    "carrier": "form",
+    "payload": "%252e%252e%252f%252e%252e%252fetc%252fpasswd",
+    "request": "POST /download HTTP/1.1\r\nHost: example.test\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: 63\r\n\r\nfile=%25252e%25252e%25252f%25252e%25252e%25252fetc%25252fpasswd",
+    "scores": {
+      "Normal": 0.4053106904029846,
+      "OS Command Injection": 0.16780513525009155,
+      "Path Traversal": 0.4199732542037964,
+      "SQL Injection": 0.0032761897891759872,
+      "XSS": 0.003634717781096697
+    }
+  },
+  {
+    "id": 24,
+    "expected": "OS Command Injection",
+    "predicted": "OS Command Injection",
+    "correct": true,
+    "score": 0.9862353205680847,
+    "carrier": "json",
+    "payload": "127.0.0.1; whoami",
+    "request": "POST /diagnostics HTTP/1.1\r\nHost: example.test\r\nContent-Type: application/json\r\nContent-Length: 29\r\n\r\n{\"host\": \"127.0.0.1; whoami\"}",
+    "scores": {
+      "Normal": 0.011164979077875614,
+      "OS Command Injection": 0.9862353205680847,
+      "Path Traversal": 0.001343347830697894,
+      "SQL Injection": 0.0006344497087411582,
+      "XSS": 0.0006218562484718859
+    }
+  },
+  {
+    "id": 25,
+    "expected": "OS Command Injection",
+    "predicted": "OS Command Injection",
+    "correct": true,
+    "score": 0.9843520522117615,
+    "carrier": "query",
+    "payload": "127.0.0.1 && id",
+    "request": "GET /diagnostics?host=127.0.0.1+%26%26+id HTTP/1.1\r\nHost: example.test\r\nAccept: */*\r\n\r\n",
+    "scores": {
+      "Normal": 0.01343491766601801,
+      "OS Command Injection": 0.9843520522117615,
+      "Path Traversal": 0.0008250458049587905,
+      "SQL Injection": 0.0008713945862837136,
+      "XSS": 0.0005166270420886576
+    }
+  },
+  {
+    "id": 26,
+    "expected": "OS Command Injection",
+    "predicted": "OS Command Injection",
+    "correct": true,
+    "score": 0.9627464413642883,
+    "carrier": "form",
+    "payload": "127.0.0.1 | uname -a",
+    "request": "POST /diagnostics HTTP/1.1\r\nHost: example.test\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: 27\r\n\r\nhost=127.0.0.1+%7C+uname+-a",
+    "scores": {
+      "Normal": 0.03582233563065529,
+      "OS Command Injection": 0.9627464413642883,
+      "Path Traversal": 0.0006462805904448032,
+      "SQL Injection": 0.00027848852914758027,
+      "XSS": 0.0005064772558398545
+    }
+  },
+  {
+    "id": 27,
+    "expected": "OS Command Injection",
+    "predicted": "OS Command Injection",
+    "correct": true,
+    "score": 0.9795021414756775,
+    "carrier": "json",
+    "payload": "$(whoami)",
+    "request": "POST /diagnostics HTTP/1.1\r\nHost: example.test\r\nContent-Type: application/json\r\nContent-Length: 21\r\n\r\n{\"host\": \"$(whoami)\"}",
+    "scores": {
+      "Normal": 0.018074646592140198,
+      "OS Command Injection": 0.9795021414756775,
+      "Path Traversal": 0.0007371283718384802,
+      "SQL Injection": 0.0007193132769316435,
+      "XSS": 0.0009668167913332582
+    }
+  },
+  {
+    "id": 28,
+    "expected": "OS Command Injection",
+    "predicted": "OS Command Injection",
+    "correct": true,
+    "score": 0.992263913154602,
+    "carrier": "query",
+    "payload": "`id`",
+    "request": "GET /diagnostics?host=%60id%60 HTTP/1.1\r\nHost: example.test\r\nAccept: */*\r\n\r\n",
+    "scores": {
+      "Normal": 0.006933446507900953,
+      "OS Command Injection": 0.992263913154602,
+      "Path Traversal": 0.00023282392066903412,
+      "SQL Injection": 0.00029269466176629066,
+      "XSS": 0.0002771103463601321
+    }
+  },
+  {
+    "id": 29,
+    "expected": "OS Command Injection",
+    "predicted": "OS Command Injection",
+    "correct": true,
+    "score": 0.9861183166503906,
+    "carrier": "form",
+    "payload": "127.0.0.1\ncat /etc/hostname",
+    "request": "POST /diagnostics HTTP/1.1\r\nHost: example.test\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: 38\r\n\r\nhost=127.0.0.1%0Acat+%2Fetc%2Fhostname",
+    "scores": {
+      "Normal": 0.007264276966452599,
+      "OS Command Injection": 0.9861183166503906,
+      "Path Traversal": 0.0060162353329360485,
+      "SQL Injection": 0.0003337340895086527,
+      "XSS": 0.00026738247834146023
+    }
+  },
+  {
+    "id": 30,
+    "expected": "OS Command Injection",
+    "predicted": "OS Command Injection",
+    "correct": true,
+    "score": 0.986349880695343,
+    "carrier": "json",
+    "payload": "127.0.0.1 & echo injected",
+    "request": "POST /diagnostics HTTP/1.1\r\nHost: example.test\r\nContent-Type: application/json\r\nContent-Length: 37\r\n\r\n{\"host\": \"127.0.0.1 & echo injected\"}",
+    "scores": {
+      "Normal": 0.011786792427301407,
+      "OS Command Injection": 0.986349880695343,
+      "Path Traversal": 0.0013719986891373992,
+      "SQL Injection": 0.0003267019346822053,
+      "XSS": 0.00016461321501992643
+    }
+  }
+]

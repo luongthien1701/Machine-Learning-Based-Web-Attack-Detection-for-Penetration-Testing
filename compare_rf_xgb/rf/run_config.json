@@ -1,0 +1,33 @@
+{
+  "data_dir": "/content/wamm_7b4ce54f1e860ce5/WAMM_5class_Colab/dataset_five_class_onehot_20261212",
+  "output": "/content/drive/MyDrive/Colab Notebooks/Pentest/WAMM_compare_20261212_075527/rf",
+  "stage": "train",
+  "models": "rf",
+  "device": "cpu",
+  "jobs": 2,
+  "seed": 42,
+  "xgb_rounds": 1800,
+  "xgb_depth": 6,
+  "max_bin": 256,
+  "learning_rate": 0.03,
+  "early_stopping": 100,
+  "rf_trees": 500,
+  "rf_depth": 32,
+  "weight_powers": [
+    0.0,
+    0.5,
+    0.75
+  ],
+  "weight_cap": 8.0,
+  "class_multipliers": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "max_normal_fpr": 0.02,
+  "min_precision": 0.6,
+  "min_recall": 0.8,
+  "representation": "hybrid"
+}

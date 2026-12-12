@@ -1,0 +1,6 @@
+true/predicted,Normal,OS Command Injection,Path Traversal,SQL Injection,XSS
+Normal,14375,4,0,3,0
+OS Command Injection,72,2812,3,15,1
+Path Traversal,75,1,2283,0,0
+SQL Injection,241,17,0,14132,1
+XSS,30,0,0,55,1325

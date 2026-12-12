@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WAMM Security Monitor — Giám Sát Tấn Công HTTP</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --border: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --ok: #10b981;
+      --purple: #a855f7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px;
+    }
+    .container { max-width: 1400px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    h1 { font-size: 1.4rem; display: flex; align-items: center; gap: 10px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+    .meta { font-size: 0.85rem; color: var(--muted); }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    button {
+      background: #1f2937; color: var(--text); border: 1px solid #374151;
+      padding: 7px 14px; border-radius: 6px; cursor: pointer; font-size: 0.85rem;
+    }
+    button:hover { background: #374151; }
+    button.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    button.danger { background: #7f1d1d; border-color: #ef4444; }
+    .cards {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px; margin-bottom: 20px;
+    }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 10px; padding: 16px;
+    }
+    .card .label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .card .val { font-size: 1.8rem; font-weight: 700; margin-top: 6px; }
+    .val.danger { color: var(--danger); }
+    .val.ok { color: var(--ok); }
+    .val.accent { color: var(--accent); }
+    .val.warn { color: var(--warn); }
+    .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-bottom: 20px; }
+    @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 10px; padding: 16px; overflow: hidden;
+    }
+    .panel h2 { font-size: 1rem; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }
+    tr.clickable:hover { background: #1e293b; cursor: pointer; }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 600;
+    }
+    .b-normal { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+    .b-sqli { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+    .b-xss { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+    .b-cmdi { background: rgba(168, 85, 247, 0.2); color: #c084fc; }
+    .b-trav { background: rgba(56, 189, 248, 0.2); color: #38bdf8; }
+    .b-other { background: rgba(244, 63, 94, 0.2); color: #fb7185; }
+    .bar-row { margin-bottom: 10px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 4px; }
+    .bar-track { height: 8px; background: #1f2937; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--accent); transition: width 0.3s; }
+    pre {
+      background: #030712; border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px; font-size: 0.8rem; overflow-x: auto; white-space: pre-wrap;
+      word-break: break-all; max-height: 300px; color: #d1d5db;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .truncate { max-width: 360px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1><span class="dot"></span> WAMM HTTP Attack Monitor</h1>
+        <div class="meta" id="sys-meta">Đang kết nối...</div>
+      </div>
+      <div class="controls">
+        <button id="btn-pause" onclick="togglePause()">Tạm dừng cập nhật</button>
+        <button class="danger" onclick="clearLogs()">Xóa hết log</button>
+      </div>
+    </header>
+
+    <div class="cards">
+      <div class="card"><div class="label">Tổng Request</div><div class="val accent" id="s-total">0</div></div>
+      <div class="card"><div class="label">Cảnh Báo Tấn Công</div><div class="val danger" id="s-attacks">0</div></div>
+      <div class="card"><div class="label">Truy Cập Bình Thường</div><div class="val ok" id="s-normal">0</div></div>
+      <div class="card"><div class="label">Tỷ Lệ Tấn Công</div><div class="val warn" id="s-rate">0.0%</div></div>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <h2>
+          <span>Nhật Ký Giám Sát Thời Gian Thực</span>
+          <span class="meta" id="last-updated"></span>
+        </h2>
+        <div class="filters">
+          <button class="active" onclick="setFilter('ALL', this)">Tất cả</button>
+          <button onclick="setFilter('ATTACKS', this)">Chỉ Tấn Công</button>
+          <button onclick="setFilter('SQL Injection', this)">SQLi</button>
+          <button onclick="setFilter('XSS', this)">XSS</button>
+          <button onclick="setFilter('OS Command Injection', this)">CMDi</button>
+          <button onclick="setFilter('Path Traversal', this)">Path Traversal</button>
+          <button onclick="setFilter('Normal', this)">Normal</button>
+<button onclick="setFilter('REVIEW', this)">REVIEW</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Thời gian</th>
+                <th>Nguồn IP</th>
+                <th>Request</th>
+                <th>Phân loại</th>
+                <th>Độ tin cậy</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody id="events-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel" style="margin-bottom:16px;">
+          <h2>Thống Kê Theo Loại Tấn Công</h2>
+          <div id="breakdown"></div>
+        </div>
+        <div class="panel">
+          <h2>Chi Tiết Request Đang Chọn</h2>
+          <div class="meta" id="detail-meta" style="margin-bottom:8px;">Bấm vào một dòng trong bảng để xem chi tiết HTTP request và phân bố xác suất.</div>
+          <pre id="detail-raw" class="mono">Chưa chọn dòng nào.</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentFilter = 'ALL';
+    let paused = false;
+    let latestEvents = [];
+    let latestAttacks = [];
+    let displayedEvents = [];
+
+    function badgeClass(label) {
+      if (label === 'Normal') return 'b-normal';
+      if (label === 'SQL Injection') return 'b-sqli';
+      if (label === 'XSS') return 'b-xss';
+      if (label === 'OS Command Injection') return 'b-cmdi';
+      if (label === 'Path Traversal') return 'b-trav';
+      return 'b-other';
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function setFilter(f, btn) {
+      currentFilter = f;
+      document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderTable();
+    }
+
+    function togglePause() {
+      paused = !paused;
+      document.getElementById('btn-pause').textContent = paused ? 'Tiếp tục cập nhật' : 'Tạm dừng cập nhật';
+    }
+
+    async function clearLogs() {
+      await fetch('/api/clear', { method: 'POST' });
+      latestEvents = [];
+      latestAttacks = [];
+      displayedEvents = [];
+      renderTable();
+      document.getElementById('detail-meta').textContent = 'Bấm vào một dòng trong bảng để xem chi tiết HTTP request và phân bố xác suất.';
+      document.getElementById('detail-raw').textContent = 'Chưa chọn dòng nào.';
+      const wasPaused = paused;
+      paused = false;
+      await refresh();
+      paused = wasPaused;
+    }
+
+    function showDetail(idx) {
+      const ev = displayedEvents[idx];
+      if (!ev) return;
+      const probs = Object.entries(ev.probabilities || {})
+        .sort((a, b) => b[1] - a[1])
+        .map(([k, v]) => `${k}: ${(v * 100).toFixed(2)}%`)
+        .join(' | ');
+      document.getElementById('detail-meta').textContent =
+        `[${ev.timestamp}] ${ev.predicted_class} (${(ev.confidence * 100).toFixed(2)}%) — ${probs}`;
+      document.getElementById('detail-raw').textContent = ev.raw_request || '';
+    }
+
+    function renderTable() {
+      const body = document.getElementById('events-body');
+      const pool = (currentFilter === 'ALL' || currentFilter === 'Normal') ? latestEvents : latestAttacks;
+      displayedEvents = pool.filter(ev => {
+        if (currentFilter === 'ALL') return true;
+        if (currentFilter === 'ATTACKS') return ev.predicted_class !== 'Normal';
+        return ev.predicted_class === currentFilter;
+      }).slice(0, 100);
+      body.innerHTML = displayedEvents.map((ev, idx) => {
+        const actionBadge = '<span class="badge b-xss">' + escapeHtml(ev.action) + '</span>';
+        return `
+          <tr class="clickable" onclick="showDetail(${idx})">
+            <td class="mono">${escapeHtml(ev.timestamp.split(' ')[1] || ev.timestamp)}</td>
+            <td class="mono">${escapeHtml(ev.client_ip)}</td>
+            <td class="mono truncate" title="${escapeHtml(ev.method + ' ' + ev.target)}">${escapeHtml(ev.method + ' ' + ev.target)}</td>
+            <td><span class="badge ${badgeClass(ev.predicted_class)}">${escapeHtml(ev.predicted_class)}</span></td>
+            <td class="mono">${(ev.confidence * 100).toFixed(1)}%</td>
+            <td>${actionBadge}</td>
+          </tr>`;
+      }).join('');
+    }
+
+    async function refresh() {
+      if (paused) return;
+      try {
+        const res = await fetch('/api/dashboard');
+        const data = await res.json();
+        const s = data.stats;
+        document.getElementById('sys-meta').textContent =
+          `Proxy: ${data.config.proxy_url} -> Target: ${data.config.target_url} | Mode: ${data.config.mode.toUpperCase()} | Model: ${data.config.model.toUpperCase()}`;
+        document.getElementById('s-total').textContent = s.total.toLocaleString();
+        document.getElementById('s-attacks').textContent = s.attacks.toLocaleString();
+        document.getElementById('s-normal').textContent = s.normal.toLocaleString();
+        const rate = s.total ? (s.attacks * 100 / s.total).toFixed(1) : '0.0';
+        document.getElementById('s-rate').textContent = rate + '%';
+
+        const counts = s.by_class || {};
+        const maxCount = Math.max(1, ...Object.values(counts));
+        const order = ['SQL Injection', 'XSS', 'OS Command Injection', 'Path Traversal', 'REVIEW', 'Normal'];
+        document.getElementById('breakdown').innerHTML = order.map(lbl => {
+          const c = counts[lbl] || 0;
+          const pct = (c * 100 / maxCount).toFixed(1);
+          const color = lbl === 'Normal' ? '#10b981' : '#ef4444';
+          return `
+            <div class="bar-row">
+              <div class="bar-head"><span>${lbl}</span><span class="mono">${c.toLocaleString()}</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${color}"></div></div>
+            </div>`;
+        }).join('');
+
+        latestEvents = data.events || [];
+        latestAttacks = data.attack_events || latestEvents;
+        renderTable();
+        document.getElementById('last-updated').textContent = 'Cập nhật: ' + new Date().toLocaleTimeString();
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    refresh();
+    setInterval(refresh, 1500);
+  </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "data_dir": "/content/WAMM_5class_Colab/dataset_five_class_onehot_20261212",
+  "output": "/content/drive/MyDrive/Colab Notebooks/Pentest/model_output_five_class_xgb_colab_five_class_xgb_01",
+  "stage": "train",
+  "models": "xgb",
+  "device": "auto",
+  "jobs": 2,
+  "seed": 42,
+  "xgb_rounds": 1200,
+  "xgb_depth": 5,
+  "max_bin": 128,
+  "learning_rate": 0.03,
+  "early_stopping": 100,
+  "rf_trees": 300,
+  "rf_depth": 28,
+  "weight_powers": [
+    0.5
+  ],
+  "weight_cap": 8.0,
+  "class_multipliers": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "max_normal_fpr": 0.02,
+  "min_precision": 0.6,
+  "min_recall": 0.8,
+  "representation": "hybrid"
+}

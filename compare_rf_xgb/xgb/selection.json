@@ -1,0 +1,15 @@
+{
+  "selected_model": "xgb",
+  "criterion": "quality_constraints_then_attack_type_macro_f2",
+  "quality_targets_met": true,
+  "targets": {
+    "max_normal_fpr": 0.02,
+    "min_attack_precision": 0.6,
+    "min_attack_recall": 0.8
+  },
+  "test_used_for_selection": false,
+  "validation_subset": "selection half only",
+  "best_trial_by_model": {
+    "xgb": "xgb_trial_2"
+  }
+}
