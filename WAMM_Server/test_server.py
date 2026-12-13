@@ -69,8 +69,8 @@ def main():
         for server in servers: threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             for path, status, action, label in [('/attack',403,'BLOCKED','SQL Injection'),
-                                               ('/low',200,'REVIEW','SQL Injection'),
-                                               ('/error',200,'REVIEW','REVIEW')]:
+                                               ('/low',200,'ALLOW','SQL Injection'),
+                                               ('/error',200,'ALLOW','Unknown')]:
                 conn = http.client.HTTPConnection('127.0.0.1', proxy.server_port, timeout=5)
                 conn.request('GET',path)
                 res = conn.getresponse()
@@ -84,7 +84,7 @@ def main():
             conn.close()
         finally:
             for server in servers: server.shutdown(); server.server_close()
-        print('PASS: RF/XGB saved pipeline parity, five classes, local proxy forwarding/block/review and dashboard API')
+        print('PASS: RF/XGB saved pipeline parity, five classes, local proxy forwarding/block/allow and dashboard API')
 
 
 if __name__ == '__main__': main()

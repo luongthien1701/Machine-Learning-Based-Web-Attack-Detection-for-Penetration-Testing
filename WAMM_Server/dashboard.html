@@ -89,6 +89,20 @@
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     .truncate { max-width: 360px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   </style>
+
+  <style id="print-friendly">
+    :root { --bg:#ffffff; --panel:#ffffff; --border:#b8bec6; --text:#111111;
+      --muted:#333333; --accent:#111111; --danger:#111111; --warn:#111111; --ok:#111111; --purple:#111111; }
+    button, button:hover, button.active, button.danger { background:#f0f0f0; color:#111; border-color:#777; }
+    button.active { font-weight:700; border:2px solid #111; }
+    .dot { background:#111; box-shadow:none; }
+    pre { background:#fff; color:#111; max-height:440px; }
+    [class*="b-"] { color:#111; background:#eee; border:1px solid #aaa; }
+    tr.clickable:hover { background:#eee; }
+    .bar-track { background:#eee; }
+    .bar-fill { background:#666 !important; }
+    @media print { body { padding:0; } button { display:none; } .panel, .card { break-inside:avoid; } }
+  </style>
 </head>
 <body>
   <div class="container">
@@ -98,6 +112,7 @@
         <div class="meta" id="sys-meta">Đang kết nối...</div>
       </div>
       <div class="controls">
+        <a id="demo-link" target="_blank" rel="noopener">Mở trang demo</a>
         <button id="btn-pause" onclick="togglePause()">Tạm dừng cập nhật</button>
         <button class="danger" onclick="clearLogs()">Xóa hết log</button>
       </div>
@@ -106,7 +121,7 @@
     <div class="cards">
       <div class="card"><div class="label">Tổng Request</div><div class="val accent" id="s-total">0</div></div>
       <div class="card"><div class="label">Cảnh Báo Tấn Công</div><div class="val danger" id="s-attacks">0</div></div>
-      <div class="card"><div class="label">Truy Cập Bình Thường</div><div class="val ok" id="s-normal">0</div></div>
+      <div class="card"><div class="label">Request Được Cho Qua</div><div class="val ok" id="s-normal">0</div></div>
       <div class="card"><div class="label">Tỷ Lệ Tấn Công</div><div class="val warn" id="s-rate">0.0%</div></div>
     </div>
 
@@ -123,8 +138,7 @@
           <button onclick="setFilter('XSS', this)">XSS</button>
           <button onclick="setFilter('OS Command Injection', this)">CMDi</button>
           <button onclick="setFilter('Path Traversal', this)">Path Traversal</button>
-          <button onclick="setFilter('Normal', this)">Normal</button>
-<button onclick="setFilter('REVIEW', this)">REVIEW</button>
+          <button onclick="setFilter('Normal', this)">Được cho qua</button>
         </div>
         <div style="overflow-x:auto;">
           <table>
@@ -145,7 +159,7 @@
 
       <div>
         <div class="panel" style="margin-bottom:16px;">
-          <h2>Thống Kê Theo Loại Tấn Công</h2>
+          <h2>Thống Kê Cảnh Báo Trên Ngưỡng</h2>
           <div id="breakdown"></div>
         </div>
         <div class="panel">
@@ -220,7 +234,8 @@
       const pool = (currentFilter === 'ALL' || currentFilter === 'Normal') ? latestEvents : latestAttacks;
       displayedEvents = pool.filter(ev => {
         if (currentFilter === 'ALL') return true;
-        if (currentFilter === 'ATTACKS') return ev.predicted_class !== 'Normal';
+        if (currentFilter === 'Normal') return ev.action === 'ALLOW';
+        if (currentFilter === 'ATTACKS') return ['ALERT', 'BLOCKED'].includes(ev.action);
         return ev.predicted_class === currentFilter;
       }).slice(0, 100);
       body.innerHTML = displayedEvents.map((ev, idx) => {
@@ -243,6 +258,7 @@
         const res = await fetch('/api/dashboard');
         const data = await res.json();
         const s = data.stats;
+        document.getElementById('demo-link').href = data.config.demo_url || data.config.proxy_url + '/__wamm/demo';
         document.getElementById('sys-meta').textContent =
           `Proxy: ${data.config.proxy_url} -> Target: ${data.config.target_url} | Mode: ${data.config.mode.toUpperCase()} | Model: ${data.config.model.toUpperCase()}`;
         document.getElementById('s-total').textContent = s.total.toLocaleString();
@@ -253,7 +269,7 @@
 
         const counts = s.by_class || {};
         const maxCount = Math.max(1, ...Object.values(counts));
-        const order = ['SQL Injection', 'XSS', 'OS Command Injection', 'Path Traversal', 'REVIEW', 'Normal'];
+        const order = ['SQL Injection', 'XSS', 'OS Command Injection', 'Path Traversal'];
         document.getElementById('breakdown').innerHTML = order.map(lbl => {
           const c = counts[lbl] || 0;
           const pct = (c * 100 / maxCount).toFixed(1);

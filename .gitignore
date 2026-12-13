@@ -27,6 +27,8 @@ __pycache__/
 *.log
 *.jsonl
 WAMM_Server/logs/
+WAMM_Lab/data/
+WAMM_Lab/logs/
 
 # Local archives, rendering files and office lock files
 Archive_Other_Attacks/

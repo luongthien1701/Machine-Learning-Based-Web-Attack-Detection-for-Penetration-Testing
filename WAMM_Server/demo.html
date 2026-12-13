@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo WAMM với An Phúc Workspace</title>
+<style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:1000px;margin:30px auto;padding:0 20px;color:#111;background:#fff}
+h1{font-size:26px}a{color:#134b94}textarea,select,button{font:inherit;padding:10px;border:1px solid #888;border-radius:5px}textarea{box-sizing:border-box;width:100%;min-height:110px;font-family:monospace}button{cursor:pointer;background:#eee}button:disabled{opacity:.5;cursor:wait}.samples{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.panel{border:1px solid #bbb;border-radius:8px;padding:20px;margin:20px 0}pre{white-space:pre-wrap;word-break:break-word;background:#f5f5f5;padding:15px;max-height:350px;overflow:auto;font-size:14px}dl{display:grid;grid-template-columns:180px 1fr;gap:8px}dt{font-weight:600}dd{margin:0}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #ddd;padding:8px;text-align:left}.hint{color:#444;font-size:14px}#status{font-weight:600}
+</style>
+<h1>Demo phân loại HTTP qua WAMM</h1>
+<p>Nhập nội dung, gửi request tới An Phúc Workspace qua proxy và xem kết quả ngay tại đây. <a href="/" target="_blank" rel="noopener">Mở giao diện An Phúc Workspace</a></p>
+<form id="demo">
+<label for="endpoint">Chức năng gửi request</label>
+<select id="endpoint"><option value="search">Tìm sản phẩm — SQLi</option><option value="xss">Thông báo — XSS</option><option value="command">Chẩn đoán — Command injection</option><option value="file">Tài liệu — Path traversal</option></select>
+<div class="samples" id="samples"></div>
+<label for="payload">Nội dung cần kiểm tra</label>
+<textarea id="payload" spellcheck="false">Bút</textarea>
+<button id="send" type="submit">Gửi request qua WAMM</button>
+</form>
+<p id="status" role="status" aria-live="polite">Chưa gửi request.</p>
+<section class="panel" id="result" hidden>
+<dl><dt>Nhãn dự đoán</dt><dd id="label"></dd><dt>Điểm dự đoán</dt><dd id="score"></dd><dt>Hành động</dt><dd id="action"></dd><dt>HTTP status</dt><dd id="http"></dd><dt>Chế độ</dt><dd id="mode"></dd><dt>Ngưỡng cảnh báo</dt><dd id="threshold"></dd></dl>
+<h2>Request đã gửi</h2><pre id="request"></pre>
+<h2>Điểm từng lớp</h2><table><thead><tr><th>Lớp</th><th>Điểm</th></tr></thead><tbody id="probabilities"></tbody></table>
+<h2>Phản hồi nhận được</h2><pre id="response"></pre>
+</section>
+<p class="hint">Mỗi mẫu gửi tới đúng chức năng của lab. Phản hồi tại đây hiển thị dạng văn bản; mở website để quan sát XSS trong trình duyệt. SQLi có thể lộ sản phẩm ẩn, traversal đọc tài liệu riêng giả lập, command injection chạy lệnh chẩn đoán được phép. Nhãn và điểm do model dự đoán, cần đối chiếu với tác động thực tế. Điểm chưa được hiệu chuẩn thành xác suất đúng.</p>
+<script>
+const $ = id => document.getElementById(id);
+const samples = [
+ ['Normal','Bút','search'],
+ ['SQLi',"Bút' OR 1=1-- ",'search'],
+ ['XSS','<iframe src="javascript:alert(`xss`)">','xss'],
+ ['Command injection','127.0.0.1; whoami','command'],
+ ['Path traversal','../private/internal-note.txt','file'],
+ ['SQLi: boolean đúng',"khongcotensanpham' OR 1=1-- ",'search'],
+ ['SQLi: boolean sai',"khongcotensanpham' OR 1=2-- ",'search'],
+ ['SQLi: UNION',"' UNION SELECT 999,'WAMM_SQLI','LAB',0,0,1-- ",'search'],
+ ['XSS: script',"<script>alert('WAMM_X03')<"+'/script>','xss'],
+ ['XSS: sự kiện ảnh',`<img src="/missing-x04" onerror="alert('WAMM_X04')">`,'xss'],
+ ['XSS: SVG',`<svg onload="alert('WAMM_X05')"></svg>`,'xss'],
+ ['Traversal: CSV','../private/accounts-demo.csv','file'],
+ ['Traversal: nhiều bước','../public/../private/internal-note.txt','file'],
+ ['Command: dấu kiểm chứng','127.0.0.1; echo WAMM_LAB','command'],
+ ['Command: tên máy','127.0.0.1; hostname','command'],
+ ['Command: nhiều lệnh','localhost; echo WAMM_LAB; hostname','command']
+];
+for(const [name,value,endpoint] of samples){
+ const button=document.createElement('button');button.type='button';button.textContent=name;
+ button.onclick=()=>{$('payload').value=value;$('endpoint').value=endpoint;};$('samples').append(button);
+}
+$('demo').addEventListener('submit',async event=>{
+ event.preventDefault();$('send').disabled=true;$('result').hidden=true;
+ const endpoints={search:['/products','search'],xss:['/support','message'],command:['/tools','host'],file:['/documents/view','file']};
+ const [path,key]=endpoints[$('endpoint').value];
+ const target=path+'?'+new URLSearchParams({[key]:$('payload').value});
+ $('status').textContent='Đang gửi request…';
+ try{
+  const response=await fetch(target,{headers:{'Accept':'application/json'},cache:'no-store',signal:AbortSignal.timeout(30000)});
+  const content=await response.text();
+  const prediction=response.headers.get('X-WAMM-Class');
+  $('request').textContent='GET '+target+' HTTP/1.1\nHost: '+location.host;
+  $('label').textContent=prediction||'Không nhận được kết quả WAMM';
+  const score=Number(response.headers.get('X-WAMM-Confidence'));
+  $('score').textContent=prediction?(score*100).toFixed(2)+'%':'—';
+  $('action').textContent=response.headers.get('X-WAMM-Action')||'—';
+  $('http').textContent=response.status+' '+response.statusText;
+  $('mode').textContent=response.headers.get('X-WAMM-Mode')||'—';
+  $('threshold').textContent=response.headers.has('X-WAMM-Threshold')?'Trên '+(Number(response.headers.get('X-WAMM-Threshold'))*100).toFixed(0)+'%':'—';
+  $('response').textContent=content.slice(0,12000)+(content.length>12000?'\n[Đã rút gọn phần hiển thị]':'');
+  $('probabilities').replaceChildren();
+  for(const [label,value] of Object.entries(JSON.parse(response.headers.get('X-WAMM-Probabilities')||'{}')).sort((a,b)=>b[1]-a[1])){
+   const row=document.createElement('tr');for(const text of [label,(value*100).toFixed(2)+'%']){const cell=document.createElement('td');cell.textContent=text;row.append(cell);}$('probabilities').append(row);
+  }
+  $('result').hidden=false;
+  $('status').textContent=prediction?'Đã nhận kết quả từ proxy.':'Hãy kiểm tra server WAMM đã được khởi động lại với phiên bản có trang demo.';
+ }catch(error){$('status').textContent='Không gửi được request: '+error.message;}
+ finally{$('send').disabled=false;}
+});
+</script>
+</html>
